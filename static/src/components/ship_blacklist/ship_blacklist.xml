@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="test_assignment.ShipBlacklist">
+        <div class="o_ship_blacklist p-3">
+            <div class="d-flex align-items-center
+                        justify-content-between mb-3">
+                <h2 class="mb-0">Ship Blacklist</h2>
+                <button t-if="state.mode === 'list'"
+                        class="btn btn-primary"
+                        t-on-click="onClickCreate">
+                    <i class="fa fa-plus me-1"/>New
+                </button>
+            </div>
+
+            <t t-if="state.mode === 'list'">
+                <t t-call="test_assignment.ShipBlacklistTable"/>
+            </t>
+            <t t-if="state.mode === 'form'">
+                <t t-call="test_assignment.ShipBlacklistForm"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="test_assignment.ShipBlacklistTable">
+        <div class="table-responsive">
+            <table class="table table-hover" t-if="state.records.length">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ship Name</th>
+                        <th>Reason</th>
+                        <th>Date Added</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.records"
+                       t-as="record"
+                       t-key="record.id">
+                        <tr>
+                            <td t-out="record.name"/>
+                            <td>
+                                <span class="text-muted"
+                                      t-if="!record.reason"
+                                      >—</span>
+                                <span t-else="" t-out="record.reason"/>
+                            </td>
+                            <td t-out="record.date_added"/>
+                            <td>
+                                <span t-attf-class="badge rounded-pill
+                                    #{record.status === 'active'
+                                    ? 'text-bg-danger'
+                                    : 'text-bg-secondary'}"
+                                      t-out="statusLabel[record.status]"
+                                      />
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm
+                                        btn-outline-primary me-1"
+                                        t-on-click="() =>
+                                        this.onClickEdit(record)"
+                                        >
+                                    <i class="fa fa-pencil"/>
+                                </button>
+                                <button class="btn btn-sm
+                                        btn-outline-danger"
+                                        t-on-click="() =>
+                                        this.onClickDelete(record)"
+                                        >
+                                    <i class="fa fa-trash"/>
+                                </button>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            <div t-else="" class="text-center text-muted py-5">
+                <i class="fa fa-ship fa-3x mb-3 d-block"/>
+                <p>No ships in the blacklist yet.</p>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="test_assignment.ShipBlacklistForm">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0" t-if="isEditing">Edit Ship</h5>
+                <h5 class="mb-0" t-else="">Add Ship to Blacklist</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label"
+                           for="ship_name"
+                           >Ship Name *</label>
+                    <input type="text"
+                           class="form-control"
+                           id="ship_name"
+                           t-att-value="state.form.name"
+                           t-on-input="(ev) =>
+                           this.onInputChange('name', ev)"
+                           placeholder="Enter ship name"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="ship_reason">Reason</label>
+                    <textarea class="form-control"
+                              id="ship_reason"
+                              rows="3"
+                              t-on-input="(ev) =>
+                              this.onInputChange('reason', ev)"
+                              placeholder="Reason for blacklisting"
+                              t-out="state.form.reason"/>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"
+                               for="ship_date"
+                               >Date Added</label>
+                        <input type="date"
+                               class="form-control"
+                               id="ship_date"
+                               t-att-value="state.form.date_added"
+                               t-on-input="(ev) =>
+                               this.onInputChange(
+                               'date_added', ev)"/>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"
+                               for="ship_status"
+                               >Status</label>
+                        <select class="form-select"
+                                id="ship_status"
+                                t-on-change="(ev) =>
+                                this.onInputChange('status', ev)"
+                                >
+                            <option value="active"
+                                    t-att-selected="
+                                    state.form.status === 'active'"
+                                    >Active</option>
+                            <option value="removed"
+                                    t-att-selected="
+                                    state.form.status === 'removed'"
+                                    >Removed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <button class="btn btn-primary" t-on-click="onClickSave">
+                    <t t-if="isEditing">Save Changes</t>
+                    <t t-else="">Add Ship</t>
+                </button>
+                <button class="btn btn-secondary"
+                        t-on-click="onClickCancel"
+                        >Cancel</button>
+            </div>
+        </div>
+    </t>
+</templates>

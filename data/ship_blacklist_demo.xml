@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ship_blacklist_ever_given" model="ship.blacklist">
+            <field name="name">Ever Given</field>
+            <field name="reason"
+                >Blocked the Suez Canal
+                for 6 days in March 2021</field>
+            <field name="date_added">2021-03-29</field>
+            <field name="status">active</field>
+        </record>
+    </data>
+</odoo>

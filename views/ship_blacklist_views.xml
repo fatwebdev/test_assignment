@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ship_blacklist" model="ir.actions.client">
+        <field name="name">Ship Blacklist</field>
+        <field name="tag">test_assignment.ship_blacklist</field>
+        <field name="path">ship-blacklist</field>
+    </record>
+
+    <menuitem
+        id="menu_ship_blacklist_root"
+        name="Ship Blacklist"
+        action="action_ship_blacklist"
+        web_icon="test_assignment,static/description/icon.png"
+        sequence="100"/>
+</odoo>
